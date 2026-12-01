@@ -8,6 +8,8 @@ actually reading.
 
 > **Not for clinical use.** Research and portfolio project. See the [model card](MODEL_CARD.md).
 
+**Paper:** [*Sepsis or Worried Doctors?*](paper/worried_doctors.pdf), a short write-up of the main finding ([source](paper/worried_doctors.md), [number sources](paper/NUMBERS.md)).
+
 ![Is the model predicting sepsis, or predicting worried doctors?](results/figures/headline_variants.png)
 
 ## Headline finding
