@@ -10,9 +10,16 @@
 
 <div class="abstract" markdown="1">
 
-**Abstract.** In electronic health records, a laboratory value exists only because a clinician decided to order it, so *when* things are measured partly records what the care team already suspects. We test how much a sepsis early-warning model relies on this measurement process, and whether that reliance survives a move to a new hospital. Using the PhysioNet/CinC 2019 challenge data (40,336 ICU stays, two US hospital systems), we train a 6-hour-ahead LightGBM model on hospital A and evaluate it, with calibration and alarm threshold frozen, on all of hospital B. We compare four feature sets under an identical protocol and use paired patient-level bootstrap differences. A model that sees no physiological values at all, only measurement timing and counts, matches a physiology-only model at the development hospital (AUROC 0.783 vs 0.785; paired difference −0.002, 95% CI −0.025 to +0.020). At the external hospital this pattern-only model loses the most discrimination (−0.071 AUROC, against −0.034 for physiology only). Removing measurement-pattern features from the full model costs 0.018 AUROC at home but slightly improves external performance (utility +0.014, 95% CI +0.003 to +0.025). About 23% of the full model's SHAP attribution goes to measurement-pattern features, and its most important feature is the time since FiO2 was last charted. In a simulated workflow change that adds routine daily labs repeating each patient's last value, carrying no new physiology, the full model's false alerts rise by 12% at A and 16% at B, while a model without pattern features moves by 1–2%. These results are consistent with prior work on healthcare-process bias. They add an externally validated, paired test and a workflow stress test showing that measurement-process signals are a distinct and fragile source of performance in sepsis prediction.
+**Abstract.** In an ICU record, a lab value exists only because a clinician ordered it, so *when* things are measured partly records what the care team already suspects. We ask how much a 6-hour-ahead sepsis early-warning model relies on this measurement process, and whether that reliance survives a move to a new hospital. On the PhysioNet/CinC 2019 data (40,336 ICU stays, two US hospital systems), we develop LightGBM models at hospital A and test them on all of hospital B with calibration and alarm threshold frozen, comparing four feature sets under one protocol with paired patient-level bootstrap. A model that never sees a lab or vital-sign value, only measurement timing and counts, **matches a physiology-only model at the development hospital** (AUROC 0.783 vs 0.785; paired Δ −0.002, 95% CI −0.025 to +0.020). It is also **the signal that transfers worst**: at hospital B it loses 0.071 AUROC, against 0.034 for physiology only. Removing measurement-pattern features from the full model costs 0.018 AUROC at home but improves external utility (+0.014, 95% CI +0.003 to +0.025). In a simulated workflow change that adds routine daily labs carrying no new physiology, **the full model's false alerts rise 12% at A and 16% at B**; without pattern features they move 1–2%. Building on prior work on healthcare-process bias, these results show measurement-process signals to be a large, site-specific and fragile source of sepsis-model performance.
+
+<p class="kw"><b>Keywords:</b> sepsis prediction, external validation, shortcut learning, informative missingness, healthcare-process bias, dataset shift</p>
 
 </div>
+
+<figure class="wide teaser">
+<img src="figures/headline_variants_notitle.png" alt="Feature-set variants at hospital A and B, and workflow stress test">
+<figcaption><b>Figure 1.</b> Is the model predicting sepsis, or predicting worried doctors? Left and centre: hourly AUROC and PhysioNet utility for four LightGBM feature-set variants trained under one protocol, at the development hospital (A) and the external hospital (B). Right: change in false alerts per non-septic patient-day after adding simulated routine daily labs that repeat the last value.</figcaption>
+</figure>
 
 ## 1 Introduction
 
@@ -57,11 +64,11 @@ We use training sets A and B of the PhysioNet/CinC 2019 challenge [4, 13] (open 
 
 Overall, 80.1% of vital-sign and laboratory cells are empty. Labs are measured in 5.2% of hours on average, vitals in 67.6%. The two hospitals chart very differently. Chloride is ever measured in 97.3% of stays at A but 8.1% at B, BaseExcess in 62.2% vs 2.8%, and EtCO2 never appears at A. Measurement-pattern features are therefore hospital-specific by construction. Septic records end a median of 4 hours after onset, so behaviour after onset cannot be studied.
 
-Figure 1 compares lab ordering in septic patients with non-septic patients at the same hospital and ICU hour. At A, septic patients are not measured more than their matched peers until onset itself, when the ratio rises to 1.52. At B they are measured more throughout the two days before onset (ratio 1.31–1.44 from 48 to 7 hours before), and most in the final six hours (1.95).
+Figure 2 compares lab ordering in septic patients with non-septic patients at the same hospital and ICU hour. At A, septic patients are not measured more than their matched peers until onset itself, when the ratio rises to 1.52. At B they are measured more throughout the two days before onset (ratio 1.31–1.44 from 48 to 7 hours before), and most in the final six hours (1.95).
 
 <figure>
 <img src="../results/figures/eda_process_and_onset.png" alt="Lab ordering ratio around sepsis onset">
-<figcaption><b>Figure 1.</b> Left: labs drawn per hour by septic patients, divided by the mean for non-septic patients at the same hospital and ICU hour (1.0 = no difference). Dashed line: label turns on (6 h before onset). Right: distribution of the ICU hour of onset.</figcaption>
+<figcaption><b>Figure 2.</b> Left: labs drawn per hour by septic patients, divided by the mean for non-septic patients at the same hospital and ICU hour (1.0 = no difference). Dashed line: label turns on (6 h before onset). Right: distribution of the ICU hour of onset.</figcaption>
 </figure>
 
 ## 4 Methods
@@ -133,12 +140,8 @@ LightGBM outperforms the GRU at both hospitals, and the gap widens externally (T
 
 </div>
 
-At the development hospital, the pattern-only model (c), which never sees a lab or vital-sign value, is statistically indistinguishable from the physiology-only model (b′) (Tables 3–4, Figure 2). It achieves 84% of the full model's AUROC above chance and 77% of its utility. At hospital B, (c) loses the most AUROC of any variant (−0.071) and falls clearly below physiology only (−0.039, CI excludes zero), although the utility gap between them at B is not significant. Removing the pattern features from the full model (b) costs AUROC and utility at home, but at B it is slightly *better* than the full model. The utility CI excludes zero. The AUROC CI's lower bound is zero to three decimals (P(Δ > 0) = 0.976).
+At the development hospital, the pattern-only model (c), which never sees a lab or vital-sign value, is statistically indistinguishable from the physiology-only model (b′) (Tables 3–4, Figure 1). It achieves 84% of the full model's AUROC above chance and 77% of its utility. At hospital B, (c) loses the most AUROC of any variant (−0.071) and falls clearly below physiology only (−0.039, CI excludes zero), although the utility gap between them at B is not significant. Removing the pattern features from the full model (b) costs AUROC and utility at home, but at B it is slightly *better* than the full model. The utility CI excludes zero. The AUROC CI's lower bound is zero to three decimals (P(Δ > 0) = 0.976).
 
-<figure class="wide">
-<img src="../results/figures/headline_variants.png" alt="Feature-set variants at hospital A and B, and workflow stress test">
-<figcaption><b>Figure 2.</b> Left and centre: hourly AUROC and PhysioNet utility for the four LightGBM variants at the development hospital (A) and the external hospital (B). Right: change in false alerts per non-septic patient-day after adding simulated routine daily labs that repeat the last value.</figcaption>
-</figure>
 
 ### 5.3 What the full model attends to
 

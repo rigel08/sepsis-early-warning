@@ -32,11 +32,12 @@ p { margin: 0 0 0.55em 0; text-align: justify; hyphens: auto; }
 h1 { font-size: 15pt; line-height: 1.22; text-align: center; margin: 0 0 0.5em 0; font-weight: bold; }
 h2 { font-size: 12pt; margin: 1.0em 0 0.4em 0; break-after: avoid; }
 h3 { font-size: 10.8pt; margin: 0.8em 0 0.35em 0; font-style: italic; break-after: avoid; }
-.title-block { text-align: center; margin-bottom: 0.9em; }
+.title-block { text-align: center; margin-bottom: 0.8em; padding-bottom: 0.6em; border-bottom: 0.6px solid #999; }
 .author { text-align: center; font-size: 11pt; margin: 0.3em 0; }
 .affil { font-style: italic; }
 .note { text-align: center; font-size: 8.5pt; color: #444; }
-.abstract { margin: 0 0.35in 1em 0.35in; font-size: 9.6pt; }
+.abstract { margin: 0 0.3in 0.4em 0.3in; font-size: 9.5pt; line-height: 1.3; }
+.kw { font-size: 8.8pt; text-align: left !important; color: #333; margin-top: 0.3em; }
 .abstract p { text-align: justify; }
 ol, ul { margin: 0 0 0.6em 0; padding-left: 1.4em; }
 li { margin-bottom: 0.2em; text-align: justify; }
@@ -51,6 +52,10 @@ tbody tr:last-child td { border-bottom: 1.2px solid #000; }
 figure { margin: 0.8em 0 1em 0; break-inside: avoid; text-align: center; }
 figure img { max-width: 100%; width: 80%; }
 figure.wide img { width: 100%; }
+figure.teaser { margin: 0.6em 0 0.9em 0; padding: 0.5em 0 0.4em 0;
+                border-top: 0.6px solid #999; border-bottom: 0.6px solid #999; }
+h2 { border-bottom: 0.4px solid #ccc; padding-bottom: 1px; }
+a { color: #1a4d8f; text-decoration: none; }
 figcaption { font-size: 9pt; text-align: left; margin-top: 0.3em; line-height: 1.28; }
 .refs p { font-size: 8.8pt; text-align: left; padding-left: 1.8em; text-indent: -1.8em;
           margin-bottom: 0.3em; line-height: 1.26; }
