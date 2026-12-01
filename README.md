@@ -257,7 +257,6 @@ demo/               Streamlit app + 40 pre-scored held-out stays
 results/            metrics tables (.md/.json) and figures
 MODEL_CARD.md       intended use, data, metrics, limitations
 DECISIONS.md        every design choice and why
-RESUME.md           resume bullets and pitch
 ```
 
 ## Data licence and citation

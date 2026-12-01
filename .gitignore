@@ -8,3 +8,6 @@ checkpoints/
 *.parquet
 results/cache/
 !demo/samples.parquet
+
+# Personal resume notes stay on this Mac
+RESUME.md
