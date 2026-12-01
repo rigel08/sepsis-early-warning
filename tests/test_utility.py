@@ -34,3 +34,26 @@ def test_normalized_bounds():
             t = int(np.argmax(y[s:e])) + 6
             best[s + max(0, t - 12):s + min(t + 4, e - s)] = True
     assert np.isclose(normalized_utility(y, best, idx), 1.0)
+
+
+def test_bootstrap_row_expansion():
+    """Vectorised patient->rows expansion used by the bootstrap."""
+    starts, lens = np.array([0, 3, 10]), np.array([3, 7, 2])
+    pick = np.array([2, 0, 2, 1])
+    L = lens[pick]
+    offs = np.repeat(np.cumsum(L) - L, L)
+    rows = np.repeat(starts[pick], L) + (np.arange(L.sum()) - offs)
+    ref = np.concatenate([np.arange(starts[k], starts[k] + lens[k]) for k in pick])
+    np.testing.assert_array_equal(rows, ref)
+
+
+def test_lead_time_definitions():
+    """First-alert lead vs lead of the alarm episode running at onset."""
+    from sepsis.metrics import alert_and_lead_time
+    y = np.zeros(80, int); y[20:40] = 1          # patient 1: label from h20 -> t_sepsis = 26
+    a = np.zeros(80, bool); a[5:9] = True; a[22:31] = True
+    y[40:] = 0; a[40:] = False                    # patient 2 (h40-79): never septic, no alarm
+    r = alert_and_lead_time(y, a, np.array([0, 40, 80]))
+    assert r["median_lead_time_h"] == 21          # first alert at h5
+    assert r["median_episode_lead_h"] == 4        # the episode at onset started at h22
+    assert r["patient_specificity"] == 1.0

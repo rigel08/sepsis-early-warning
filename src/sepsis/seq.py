@@ -6,6 +6,8 @@ Per-hour inputs (built from the same causal feature table, 108 dims):
   and z-scored Age, Gender, Unit1, Unit2, HospAdmTime, ICULOS.
 The GRU is unidirectional, so the score at hour t depends only on hours <= t.
 """
+import warnings
+
 import numpy as np
 import pandas as pd
 import torch
@@ -15,16 +17,26 @@ from .config import DEMOGRAPHICS, MEASURED
 
 
 def seq_inputs(X: pd.DataFrame, stats=None):
-    vals = X[MEASURED].to_numpy(np.float32)
+    vals = X[MEASURED].to_numpy(np.float32, copy=True)
     ever = ~np.isnan(vals)
     since = X[[f"{v}_hrs_since" for v in MEASURED]].to_numpy(np.float32)
     demo = X[DEMOGRAPHICS].to_numpy(np.float32).copy()
     demo[:, DEMOGRAPHICS.index("HospAdmTime")] = np.sign(demo[:, DEMOGRAPHICS.index("HospAdmTime")]) * \
         np.log1p(np.abs(demo[:, DEMOGRAPHICS.index("HospAdmTime")]))
     if stats is None:
-        stats = {"mu": np.nanmean(vals, 0), "sd": np.nanstd(vals, 0) + 1e-6,
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)  # all-NaN columns -> NaN stats
+            mu, sd = np.nanmean(vals, 0), np.nanstd(vals, 0) + 1e-6
+        stats = {"mu": mu, "sd": sd,
                  "dmu": np.nanmean(demo, 0), "dsd": np.nanstd(demo, 0) + 1e-6}
-    z = np.clip((vals - stats["mu"]) / stats["sd"], -5, 5)
+    # Variables never measured in training (EtCO2 at hospital A) get all-zero channels;
+    # otherwise their untrained input weights would inject noise wherever they do appear.
+    unseen = np.isnan(stats["mu"])
+    vals[:, unseen] = np.nan
+    ever = ~np.isnan(vals)
+    since = since.copy()
+    since[:, unseen] = np.nan
+    z = np.clip((vals - np.nan_to_num(stats["mu"])) / np.nan_to_num(stats["sd"], nan=1.0), -5, 5)
     dz = np.clip((demo - stats["dmu"]) / stats["dsd"], -5, 5)
     out = np.concatenate([np.nan_to_num(z), ever.astype(np.float32),
                           np.nan_to_num(np.log1p(since)), np.nan_to_num(dz)], axis=1)
