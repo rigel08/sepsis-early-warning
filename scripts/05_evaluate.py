@@ -48,7 +48,7 @@ for key, name in MODELS.items():
         y, p, pid = arrays(by[s])
         r = evaluate(y, p, thr, pid, p_cal=iso.predict(p), n_boot=200)
         curves[key][s] = {"y": y, "p": p, "p_cal": iso.predict(p), "pid": pid,
-                          "lead": r.pop("_lead_times")}
+                          "lead": r.pop("_lead_times"), "episode": r.pop("_episode_lead_times")}
         res[s] = r
         print(f"  {s}: AUROC {r['auroc']:.3f} AUPRC {r['auprc']:.3f} utility {r['utility']:.3f} "
               f"sens {r['patient_sensitivity']:.2f} false alerts/day {r['false_alert_events_per_nonseptic_patient_day']:.2f}")
@@ -147,23 +147,26 @@ for ax, key in zip(axes, MODELS):
     ax.legend(frameon=False, fontsize=7)
 fig.tight_layout(); fig.savefig(FIGURES / "calibration.png"); plt.close(fig)
 
-fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.8))
+fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.9))
 for key, name in MODELS.items():
     c = curves[key]
     axes[0].plot(c["grid"], c["ugrid"], LS[key], color="k", label=name)
     axes[0].axvline(c["thr"], color="grey", lw=0.6, ls=LS[key])
-    for s in ["test_A", "external_B"]:
-        lead = c[s]["lead"]
-        lead = lead[~np.isnan(lead)]
-        if key == "gbm":
-            axes[1].hist(np.clip(lead, -3, 48), bins=np.arange(-3, 50, 1), alpha=0.55,
-                         color=COL[s], density=True, label=SITE[s])
+    if key == "gbm":
+        xs = np.arange(0, 73)
+        for s in ["test_A", "external_B"]:
+            first = c[s]["lead"][~np.isnan(c[s]["lead"])]
+            epi = c[s]["episode"]
+            axes[1].plot(xs, [(first >= x).mean() for x in xs], ":", color=COL[s], lw=1.5,
+                         label=f"{SITE[s]}: first alert")
+            axes[1].plot(xs, [(epi >= x).mean() for x in xs], "-", color=COL[s], lw=2,
+                         label=f"{SITE[s]}: alarm episode running at onset")
 axes[0].set(xlabel="alarm threshold (raw score)", ylabel="normalized utility",
             title="Threshold choice on A validation")
 axes[0].legend(frameon=False)
-axes[1].axvline(6, color="k", lw=0.8, ls="--")
-axes[1].set(xlabel="lead time: onset − first alert (h, clipped at 48)", ylabel="density",
-            title="LightGBM lead time, detected septic patients")
+axes[1].axvline(6, color="grey", lw=0.8, ls="--")
+axes[1].set(xlabel="hours before sepsis onset", ylabel="share of detected septic patients",
+            title="LightGBM: how early did the warning start?", ylim=(0, 1), xlim=(0, 72))
 axes[1].legend(frameon=False, fontsize=7)
 fig.tight_layout(); fig.savefig(FIGURES / "threshold_and_lead_time.png"); plt.close(fig)
 

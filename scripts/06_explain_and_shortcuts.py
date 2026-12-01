@@ -106,7 +106,7 @@ for key, (label, frame, cols) in VARIANTS.items():
     for s in ["test_A", "external_B"]:
         ms = split == s
         r = evaluate(y[ms], m.predict(frame.loc[ms, cols]), thr, pid[ms], n_boot=100)
-        r.pop("_lead_times")
+        r.pop("_lead_times"), r.pop("_episode_lead_times")
         abl_full[f"{key}/{s}"] = r
         tag = "A" if s == "test_A" else "B"
         row[f"AUROC {tag}"] = f"{r['auroc']:.3f} ({r['ci95']['auroc'][0]:.3f}–{r['ci95']['auroc'][1]:.3f})"

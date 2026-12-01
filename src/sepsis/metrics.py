@@ -120,6 +120,7 @@ def alert_and_lead_time(y, alert, idx):
         "n_septic": int(septic.sum()),
         "n_septic_onset_after_admission": int(late_onset.sum()),
         "_lead_times": lead[late_onset],
+        "_episode_lead_times": episode_lead[late_onset & detected],
     }
 
 

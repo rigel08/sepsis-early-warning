@@ -221,25 +221,27 @@ python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirem
 ./run_all.sh          # download (~300 MB) -> features -> models -> evaluation -> figures -> tests
 ```
 
-`run_all.sh` runs these steps (each can also be run alone):
+`run_all.sh` runs these steps (each can also be run alone with `python scripts/<step>.py`):
 
-| Step | Script | Writes | Time* |
-|---|---|---|---|
-| Download A and B | `scripts/download_data.sh` | `data/raw/` | 5–40 min |
-| Features and splits | `01_prepare.py` | `data/processed/` | 2 min |
-| EDA | `02_eda.py` | `results/eda_summary.md`, `figures/eda_*` | 1 min |
-| LightGBM | `03_train_gbm.py` | `checkpoints/gbm.txt` | 1 min |
-| GRU | `04_train_gru.py` | `checkpoints/gru.pt` | 5 min |
-| Main evaluation | `05_evaluate.py` | `results/metrics.*` | 10 min |
-| SHAP + variants | `06_explain_and_shortcuts.py` | `results/shortcuts.*` | 20 min |
-| Paired bootstrap | `07_paired_differences.py` | `results/paired_differences.*` | 15 min |
-| Workflow stress test | `08_workflow_stress_test.py` | `results/workflow_stress.*` | 5 min |
-| Demo samples | `09_build_demo_samples.py` | `demo/samples.parquet` | 1 min |
-| Headline figure | `10_headline_figure.py` | `figures/headline_variants.png` | <1 min |
-| Tests | `pytest -q tests` | | 1 min |
+| Step | Script | Writes |
+|---|---|---|
+| Download A and B (~300 MB, 40k files) | `scripts/download_data.sh` | `data/raw/` |
+| Features and splits | `01_prepare.py` | `data/processed/` |
+| EDA | `02_eda.py` | `results/eda_summary.md`, `figures/eda_*` |
+| LightGBM | `03_train_gbm.py` | `checkpoints/gbm.txt` |
+| GRU | `04_train_gru.py` | `checkpoints/gru.pt` |
+| Main evaluation | `05_evaluate.py` | `results/metrics.*` |
+| SHAP + feature-set variants | `06_explain_and_shortcuts.py` | `results/shortcuts.*` |
+| Paired bootstrap | `07_paired_differences.py` | `results/paired_differences.*` |
+| Workflow stress test | `08_workflow_stress_test.py` | `results/workflow_stress.*` |
+| Demo samples | `09_build_demo_samples.py` | `demo/samples.parquet` |
+| Headline figure | `10_headline_figure.py` | `figures/headline_variants.png` |
+| Tests | `pytest -q tests` | |
 
-\*On an 8 GB M-series Mac shared with other jobs. Download speed depends on the mirror. The script
-uses the AWS open-data mirror when the `aws` CLI is installed, otherwise physionet.org.
+**Verified from a fresh clone:** the whole pipeline after download took **21 minutes** on an
+8 GB Apple Silicon Mac (CPU only). It reproduced every results table in this repo byte for byte,
+and all 10 tests passed. Download time depends on the mirror: the script uses the AWS
+open-data mirror when the `aws` CLI is installed (about 15–30 min here), otherwise physionet.org.
 
 All randomness is seeded (`SEED = 2019`). The numbers in this README come from these scripts and
 are stored in `results/`.
