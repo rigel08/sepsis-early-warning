@@ -1,0 +1,6 @@
+{
+ "best_iteration": 522,
+ "scale_pos_weight": 6.724498134945773,
+ "val_auroc": 0.844944090401464,
+ "train_seconds": 59.94827699661255
+}
