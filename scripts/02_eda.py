@@ -16,7 +16,7 @@ from sepsis.data import load_hourly
 FIGURES.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"figure.dpi": 130, "axes.spines.top": False, "axes.spines.right": False,
                      "font.size": 9})
-COL = {"A": "#2a6fdb", "B": "#e07b39"}
+COL = {"A": "#2a78d6", "B": "#eb6834"}
 
 df = load_hourly().sort_values(["patient_id", "hour"], kind="stable").reset_index(drop=True)
 pt = pd.read_parquet(PROCESSED / "patients.parquet")

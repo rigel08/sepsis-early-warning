@@ -66,17 +66,22 @@ else:
 
 XS = alt.Scale(domain=[0, int(d.hour.max())], nice=False)
 base = alt.Chart(now).encode(x=alt.X("hour:Q", scale=XS, title="ICU hour"))
-risk = base.mark_line(color="#2a6fdb").encode(y=alt.Y("risk:Q", scale=alt.Scale(domain=[0, 1]), title="risk score"))
-rules = [alt.Chart(pd.DataFrame({"y": [thr]})).mark_rule(color="#c0392b", strokeDash=[4, 3]).encode(y="y:Q")]
+risk = base.mark_line(color="#2a78d6", strokeWidth=2).encode(
+    x=alt.X("hour:Q", scale=XS, title=None),
+    y=alt.Y("risk:Q", scale=alt.Scale(domain=[0, 1]), title="risk score"))
+rules = [alt.Chart(pd.DataFrame({"y": [thr]})).mark_rule(color="#9a9a9a", strokeDash=[5, 3]).encode(y="y:Q")]
 if pd.notna(onset):
-    rules.append(alt.Chart(pd.DataFrame({"x": [onset]})).mark_rule(color="black").encode(x="x:Q"))
-    rules.append(alt.Chart(pd.DataFrame({"x": [onset - 6]})).mark_rule(color="grey", strokeDash=[2, 2]).encode(x="x:Q"))
-labs = base.mark_bar(color="#e07b39", size=4).encode(y=alt.Y("n_labs_drawn:Q", title="labs drawn"))
+    rules.append(alt.Chart(pd.DataFrame({"x": [onset]})).mark_rule(color="#e34948", strokeWidth=2).encode(x="x:Q"))
+    rules.append(alt.Chart(pd.DataFrame({"x": [onset - 6]})).mark_rule(color="#e34948", strokeDash=[2, 3]).encode(x="x:Q"))
+labs = alt.Chart(now).mark_bar(color="#eb6834", size=5).encode(
+    x=alt.X("hour:Q", scale=XS, title="ICU hour"), y=alt.Y("n_labs_drawn:Q", title="labs drawn"))
 st.subheader("Risk over time")
-st.caption("Blue: risk. Red dashed: alarm threshold. Black: sepsis onset; grey dotted: 6 h before onset. "
-           "Orange bars (lower chart): labs drawn each hour, i.e. how worried the care team looks.")
-st.altair_chart(alt.layer(risk, *rules).properties(height=230), use_container_width=True)
-st.altair_chart(labs.properties(height=90), use_container_width=True)
+st.caption("Blue: risk score. Grey dashed: alarm threshold. Red: sepsis onset (solid) and 6 h before it "
+           "(dotted), where the label turns on. Orange: labs drawn each hour, a proxy for how worried "
+           "the care team is.")
+st.altair_chart(alt.vconcat(alt.layer(risk, *rules).properties(height=220),
+                            labs.properties(height=110)).resolve_scale(x="shared"),
+                use_container_width=True)
 
 left, right = st.columns([1, 1])
 with left:

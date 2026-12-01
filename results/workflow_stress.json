@@ -1,0 +1,90 @@
+[
+ {
+  "model": "full",
+  "condition": "original",
+  "test set": "test_A",
+  "AUROC": 0.838,
+  "utility": 0.454,
+  "septic alerted": 0.933,
+  "false alerts / non-septic pt-day": 0.666,
+  "hours in alert": 0.2384,
+  "mean risk score": 0.0938
+ },
+ {
+  "model": "full",
+  "condition": "original",
+  "test set": "external_B",
+  "AUROC": 0.772,
+  "utility": 0.258,
+  "septic alerted": 0.721,
+  "false alerts / non-septic pt-day": 0.377,
+  "hours in alert": 0.1243,
+  "mean risk score": 0.0643
+ },
+ {
+  "model": "full",
+  "condition": "routine daily labs",
+  "test set": "test_A",
+  "AUROC": 0.836,
+  "utility": 0.456,
+  "septic alerted": 0.937,
+  "false alerts / non-septic pt-day": 0.745,
+  "hours in alert": 0.2537,
+  "mean risk score": 0.097
+ },
+ {
+  "model": "full",
+  "condition": "routine daily labs",
+  "test set": "external_B",
+  "AUROC": 0.77,
+  "utility": 0.247,
+  "septic alerted": 0.726,
+  "false alerts / non-septic pt-day": 0.439,
+  "hours in alert": 0.1324,
+  "mean risk score": 0.0637
+ },
+ {
+  "model": "no_pattern",
+  "condition": "original",
+  "test set": "test_A",
+  "AUROC": 0.82,
+  "utility": 0.419,
+  "septic alerted": 0.877,
+  "false alerts / non-septic pt-day": 0.517,
+  "hours in alert": 0.1857,
+  "mean risk score": 0.0981
+ },
+ {
+  "model": "no_pattern",
+  "condition": "original",
+  "test set": "external_B",
+  "AUROC": 0.777,
+  "utility": 0.272,
+  "septic alerted": 0.658,
+  "false alerts / non-septic pt-day": 0.28,
+  "hours in alert": 0.1083,
+  "mean risk score": 0.0711
+ },
+ {
+  "model": "no_pattern",
+  "condition": "routine daily labs",
+  "test set": "test_A",
+  "AUROC": 0.82,
+  "utility": 0.419,
+  "septic alerted": 0.885,
+  "false alerts / non-septic pt-day": 0.525,
+  "hours in alert": 0.1863,
+  "mean risk score": 0.0978
+ },
+ {
+  "model": "no_pattern",
+  "condition": "routine daily labs",
+  "test set": "external_B",
+  "AUROC": 0.777,
+  "utility": 0.272,
+  "septic alerted": 0.658,
+  "false alerts / non-septic pt-day": 0.283,
+  "hours in alert": 0.1081,
+  "mean risk score": 0.0708
+ }
+]

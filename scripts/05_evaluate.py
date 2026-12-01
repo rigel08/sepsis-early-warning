@@ -25,7 +25,7 @@ plt.rcParams.update({"figure.dpi": 130, "axes.spines.top": False, "axes.spines.r
                      "font.size": 9})
 MODELS = {"gbm": "LightGBM", "gru": "GRU"}
 SITE = {"test_A": "Internal test (hospital A)", "external_B": "External (hospital B)"}
-COL = {"test_A": "#2a6fdb", "external_B": "#e07b39"}
+COL = {"test_A": "#2a78d6", "external_B": "#eb6834"}
 LS = {"gbm": "-", "gru": "--"}
 
 

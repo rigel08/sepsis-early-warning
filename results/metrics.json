@@ -1,0 +1,198 @@
+{
+ "gbm": {
+  "threshold": 0.11666023029177541,
+  "val_utility": 0.4789701862564363,
+  "test_A": {
+   "n_patients": 3051,
+   "n_hours": 117509,
+   "positive_hour_rate": 0.021998315022679113,
+   "auroc": 0.8376628803278755,
+   "auprc": 0.11590622705026027,
+   "utility": 0.4538739897366065,
+   "brier": 0.02032928088498437,
+   "ece": 0.002584538383335421,
+   "mean_predicted_risk": 0.019762133820985815,
+   "threshold": 0.11666023029177541,
+   "patient_sensitivity": 0.9330855018587361,
+   "patient_sensitivity_onset_after_admission": 0.9380165289256198,
+   "patient_specificity": 0.5017972681524083,
+   "alert_events_per_patient_day": 0.7025844828906722,
+   "false_alert_events_per_nonseptic_patient_day": 0.6656354881073983,
+   "fraction_hours_in_alert": 0.23842429090537745,
+   "median_lead_time_h": 33.0,
+   "lead_time_iqr_h": [
+    12.5,
+    73.0
+   ],
+   "fraction_septic_alerted_ge6h_before_onset": 0.8760330578512396,
+   "median_episode_lead_h": 16.0,
+   "fraction_detected_with_alarm_on_since_admission": 0.06167400881057269,
+   "n_septic": 269,
+   "n_septic_onset_after_admission": 242,
+   "ci95": {
+    "auroc": [
+     0.8169580233700661,
+     0.858654653628321
+    ],
+    "auprc": [
+     0.0984792318056146,
+     0.14604301740185358
+    ],
+    "utility": [
+     0.3991378670166777,
+     0.5008013672840156
+    ]
+   }
+  },
+  "external_B": {
+   "n_patients": 20000,
+   "n_hours": 761995,
+   "positive_hour_rate": 0.014147074455869133,
+   "auroc": 0.7718223411900798,
+   "auprc": 0.06529696297021363,
+   "utility": 0.25842290829935316,
+   "brier": 0.01359325672595402,
+   "ece": 0.0042977076777057695,
+   "mean_predicted_risk": 0.012391487599729276,
+   "threshold": 0.11666023029177541,
+   "patient_sensitivity": 0.7206654991243433,
+   "patient_sensitivity_onset_after_admission": 0.795429815016322,
+   "patient_specificity": 0.6607275426874536,
+   "alert_events_per_patient_day": 0.3989002552510187,
+   "false_alert_events_per_nonseptic_patient_day": 0.377442052324602,
+   "fraction_hours_in_alert": 0.12430790228282337,
+   "median_lead_time_h": 37.0,
+   "lead_time_iqr_h": [
+    14.0,
+    87.0
+   ],
+   "fraction_septic_alerted_ge6h_before_onset": 0.6898803046789989,
+   "median_episode_lead_h": 18.0,
+   "fraction_detected_with_alarm_on_since_admission": 0.036935704514363885,
+   "n_septic": 1142,
+   "n_septic_onset_after_admission": 919,
+   "ci95": {
+    "auroc": [
+     0.7600111485023672,
+     0.7861138300448467
+    ],
+    "auprc": [
+     0.05873489575830091,
+     0.0735495119545982
+    ],
+    "utility": [
+     0.23550027480318805,
+     0.28511131534174167
+    ]
+   }
+  },
+  "B_local_retune": {
+   "threshold_A": 0.11666023029177541,
+   "threshold_B_half": 0.1498875517013416,
+   "utility_frozen_A_threshold": 0.2750595566439755,
+   "utility_B_tuned_threshold": 0.27950645272748204,
+   "sens_frozen": 0.733102253032929,
+   "sens_local": 0.6429809358752167,
+   "false_alerts_day_frozen": 0.3763619841624717,
+   "false_alerts_day_local": 0.23996884420660908
+  }
+ },
+ "gru": {
+  "threshold": 0.0670754922926426,
+  "val_utility": 0.3962519865234251,
+  "test_A": {
+   "n_patients": 3051,
+   "n_hours": 117509,
+   "positive_hour_rate": 0.021998315022679113,
+   "auroc": 0.789359490591276,
+   "auprc": 0.0943586682690275,
+   "utility": 0.3747840778706611,
+   "brier": 0.02073493041098118,
+   "ece": 0.0019899082404912847,
+   "mean_predicted_risk": 0.0203802902251482,
+   "threshold": 0.0670754922926426,
+   "patient_sensitivity": 0.8029739776951673,
+   "patient_sensitivity_onset_after_admission": 0.8181818181818182,
+   "patient_specificity": 0.6268871315600287,
+   "alert_events_per_patient_day": 0.4434043349871074,
+   "false_alert_events_per_nonseptic_patient_day": 0.4134831460674157,
+   "fraction_hours_in_alert": 0.22552315141818924,
+   "median_lead_time_h": 31.5,
+   "lead_time_iqr_h": [
+    10.0,
+    68.75
+   ],
+   "fraction_septic_alerted_ge6h_before_onset": 0.6776859504132231,
+   "median_episode_lead_h": 19.5,
+   "fraction_detected_with_alarm_on_since_admission": 0.005050505050505051,
+   "n_septic": 269,
+   "n_septic_onset_after_admission": 242,
+   "ci95": {
+    "auroc": [
+     0.7675393695006522,
+     0.811617003556723
+    ],
+    "auprc": [
+     0.08236416332266466,
+     0.12270772169229499
+    ],
+    "utility": [
+     0.32526832497605973,
+     0.42514863535398084
+    ]
+   }
+  },
+  "external_B": {
+   "n_patients": 20000,
+   "n_hours": 761995,
+   "positive_hour_rate": 0.014147074455869133,
+   "auroc": 0.6968154678474674,
+   "auprc": 0.04639071051090592,
+   "utility": 0.14486004230922536,
+   "brier": 0.013781181536614895,
+   "ece": 0.00499631546768901,
+   "mean_predicted_risk": 0.009519839659333229,
+   "threshold": 0.0670754922926426,
+   "patient_sensitivity": 0.4159369527145359,
+   "patient_sensitivity_onset_after_admission": 0.4929270946681175,
+   "patient_specificity": 0.8542263230459222,
+   "alert_events_per_patient_day": 0.17077277409956756,
+   "false_alert_events_per_nonseptic_patient_day": 0.15245576625983193,
+   "fraction_hours_in_alert": 0.07369733397200769,
+   "median_lead_time_h": 29.0,
+   "lead_time_iqr_h": [
+    5.0,
+    75.0
+   ],
+   "fraction_septic_alerted_ge6h_before_onset": 0.367791077257889,
+   "median_episode_lead_h": 9.0,
+   "fraction_detected_with_alarm_on_since_admission": 0.004415011037527594,
+   "n_septic": 1142,
+   "n_septic_onset_after_admission": 919,
+   "ci95": {
+    "auroc": [
+     0.6820360727915732,
+     0.7123177781732901
+    ],
+    "auprc": [
+     0.040282708743116485,
+     0.055522831157427587
+    ],
+    "utility": [
+     0.1198163496592425,
+     0.16748649286251202
+    ]
+   }
+  },
+  "B_local_retune": {
+   "threshold_A": 0.0670754922926426,
+   "threshold_B_half": 0.08877831220626813,
+   "utility_frozen_A_threshold": 0.1556201468154623,
+   "utility_B_tuned_threshold": 0.14720220162575998,
+   "sens_frozen": 0.42980935875216636,
+   "sens_local": 0.3587521663778163,
+   "false_alerts_day_frozen": 0.14809387125156862,
+   "false_alerts_day_local": 0.10232947251510913
+  }
+ }
+}

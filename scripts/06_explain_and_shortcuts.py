@@ -66,7 +66,7 @@ lines += ["## SHAP\n", "Top 15 features (hospital A test):\n", top_tab.to_markdo
           "Share of total mean |SHAP| by feature family:\n", fs.to_markdown(), "\n"]
 
 fig, ax = plt.subplots(figsize=(5, 3))
-fs.plot.barh(ax=ax, color=["#2a6fdb", "#e07b39"])
+fs.plot.barh(ax=ax, color=["#2a78d6", "#eb6834"])
 ax.set_xlabel("share of total mean |SHAP|")
 ax.set_title("What the GBM relies on, by feature family")
 ax.legend(frameon=False)
@@ -141,32 +141,7 @@ lines += ["## Sepsis or worried doctors? Feature-set variants (LightGBM, identic
           abl.T.to_markdown(), "\n",
           "Headline ratios:\n", pd.Series(headline).round(3).to_markdown(), "\n"]
 
-# variant comparison figure (README centrepiece)
-lab = {"full": "(a) full", "no_pattern": "(b) values,\nno pattern", "physiology": "(b') physiology\nonly",
-       "pattern_only": "(c) measurement\npattern only"}
-fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
-xk = np.arange(len(VARIANTS))
-for ax, metric, title in zip(axes, ["auroc", "utility", "median_episode_lead_h"],
-                             ["Hourly AUROC", "PhysioNet utility score",
-                              "Lead time of alarm running at onset (median h)"]):
-    for j, (s, c, nm) in enumerate([("test_A", "#2a6fdb", "internal (A)"), ("external_B", "#e07b39", "external (B)")]):
-        vals = [abl_full[f"{k}/{s}"][metric] for k in VARIANTS]
-        err = None
-        if metric in ("auroc", "utility"):
-            ci = np.array([abl_full[f"{k}/{s}"]["ci95"][metric] for k in VARIANTS])
-            err = np.vstack([np.array(vals) - ci[:, 0], ci[:, 1] - np.array(vals)])
-        bars = ax.bar(xk + (j - 0.5) * 0.38, vals, 0.38, color=c, label=nm, yerr=err, capsize=2)
-        for b_, v in zip(bars, vals):
-            ax.text(b_.get_x() + b_.get_width() / 2, v, f"{v:.2f}" if metric != "median_episode_lead_h" else f"{v:.0f}",
-                    ha="center", va="bottom", fontsize=6.5)
-    ax.set_xticks(xk, [lab[k] for k in VARIANTS], fontsize=7)
-    ax.set_title(title)
-    if metric == "auroc":
-        ax.set_ylim(0, 1)
-        ax.axhline(0.5, color="grey", lw=0.6, ls=":")
-axes[0].legend(frameon=False, fontsize=7)
-fig.suptitle("Is the model predicting sepsis, or predicting worried doctors?", fontweight="bold")
-fig.tight_layout(); fig.savefig(FIGURES / "headline_variants.png"); plt.close(fig)
+# headline figure: scripts/10_headline_figure.py (reads results/shortcuts.json)
 
 # ------------------------------------------------------------------ 3. do alarms follow lab draws?
 pred = pd.read_parquet(PROCESSED / "pred_gbm.parquet")

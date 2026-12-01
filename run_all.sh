@@ -13,4 +13,5 @@ $PY scripts/06_explain_and_shortcuts.py
 $PY scripts/07_paired_differences.py
 $PY scripts/08_workflow_stress_test.py
 $PY scripts/09_build_demo_samples.py
+$PY scripts/10_headline_figure.py
 $PY -m pytest -q tests
