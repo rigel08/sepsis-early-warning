@@ -19,6 +19,7 @@ ap.add_argument("--epochs", type=int, default=25)
 ap.add_argument("--patience", type=int, default=4)
 ap.add_argument("--batch-size", type=int, default=64)
 ap.add_argument("--device", default="cpu", help="cpu or mps")
+ap.add_argument("--lr", type=float, default=3e-4)
 args = ap.parse_args()
 
 torch.manual_seed(SEED)
@@ -44,7 +45,7 @@ Xva, yva, s_va, e_va, _, _ = block("val", stats)
 print(f"train patients {len(s_tr):,}, input dim {Xtr.shape[1]}")
 
 model = GRUNet(Xtr.shape[1]).to(device)
-opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
 pos_w = torch.tensor(imbalance_weight(ytr), device=device)
 lossf = torch.nn.BCEWithLogitsLoss(pos_weight=pos_w, reduction="none")
 
@@ -82,5 +83,5 @@ for name in ["val", "test_A", "external_B"]:
     parts.append(d)
 pd.concat(parts).to_parquet(PROCESSED / "pred_gru.parquet", index=False)
 json.dump({"best_epoch": best_ep, "val_auroc": best, "history": history,
-           "pos_weight": float(pos_w), "train_seconds": time.time() - t0, "device": args.device},
+           "pos_weight": float(pos_w), "train_seconds": time.time() - t0, "device": args.device, "lr": args.lr},
           open(RESULTS / "train_gru.json", "w"), indent=1)

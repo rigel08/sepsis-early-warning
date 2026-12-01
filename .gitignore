@@ -7,3 +7,4 @@ data/
 checkpoints/
 *.parquet
 results/cache/
+!demo/samples.parquet
