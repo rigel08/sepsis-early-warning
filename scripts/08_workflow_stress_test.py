@@ -8,8 +8,12 @@ measurement pattern changes (plus lab "delta" features, which become 0 after a r
 
 A model that reads physiology should barely move. A model that reads clinician worry
 ("labs are being drawn, so someone is concerned") should change how often it alarms.
+
+The number of simulated lab values is written to results/workflow_stress_labs.json.
+`--count-only` writes just that file and exits (seconds; no feature rebuild or scoring).
 """
 import json
+import sys
 
 import _path  # noqa: F401
 import lightgbm as lgb
@@ -22,10 +26,6 @@ from sepsis.features import build_features
 from sepsis.metrics import evaluate
 
 meta = pd.read_parquet(PROCESSED / "meta.parquet")
-cfg = json.load(open(CHECKPOINTS / "variants.json"))
-med = pd.Series(cfg["impute_medians"])
-models = {"full": lgb.Booster(model_file=str(CHECKPOINTS / "gbm.txt")),
-          "no_pattern": lgb.Booster(model_file=str(CHECKPOINTS / "gbm_no_pattern.txt"))}
 
 hourly = load_hourly().sort_values(["patient_id", "hour"], kind="stable").reset_index(drop=True)
 held = meta["split"].isin(["test_A", "external_B"]).to_numpy()
@@ -39,8 +39,31 @@ fill = routine[:, None] & stressed[LABS].isna().to_numpy() & ff.notna().to_numpy
 vals = stressed[LABS].to_numpy(copy=True)
 vals[fill] = ff.to_numpy()[fill]
 stressed[LABS] = vals
-print(f"added {fill.sum():,} simulated routine lab values "
-      f"({fill.sum() / df[LABS].notna().to_numpy().sum():.1%} more lab values)")
+n_added = int(fill.sum())
+n_original = int(df[LABS].notna().to_numpy().sum())
+lab_counts = {
+    "description": "Simulated routine daily lab draws (repeat last value) added to the held-out "
+                   "patients (A test + all of B), relative to their original lab values.",
+    "held_out_patient_hours": int(len(df)),
+    "original_lab_values": n_original,
+    "added_lab_values": n_added,
+    "added_fraction": round(n_added / n_original, 4),
+    "by_test_set": {},
+}
+for s_name in ["test_A", "external_B"]:
+    ms = (m["split"] == s_name).to_numpy()
+    o, a = int(df.loc[ms, LABS].notna().to_numpy().sum()), int(fill[ms].sum())
+    lab_counts["by_test_set"][s_name] = {"original_lab_values": o, "added_lab_values": a,
+                                         "added_fraction": round(a / o, 4)}
+json.dump(lab_counts, open(RESULTS / "workflow_stress_labs.json", "w"), indent=1)
+print(f"added {n_added:,} simulated routine lab values ({n_added / n_original:.1%} more lab values)")
+if "--count-only" in sys.argv:
+    sys.exit(0)
+
+cfg = json.load(open(CHECKPOINTS / "variants.json"))
+med = pd.Series(cfg["impute_medians"])
+models = {"full": lgb.Booster(model_file=str(CHECKPOINTS / "gbm.txt")),
+          "no_pattern": lgb.Booster(model_file=str(CHECKPOINTS / "gbm_no_pattern.txt"))}
 
 
 def design(X, key):

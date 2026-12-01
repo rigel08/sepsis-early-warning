@@ -19,8 +19,9 @@ predicts sepsis 6 hours ahead as well as a model that sees only the physiology (
 0.785 at the development hospital; paired difference −0.002, 95% CI −0.025 to +0.020).** That
 measurement-pattern signal is also what breaks first at a new hospital. At hospital B it loses
 twice as much AUROC as physiology does (−0.071 vs −0.034). Removing it from the full model costs
-0.018 AUROC at home, but makes the model slightly *better* away (+0.005 AUROC, +0.014 utility;
-paired CIs exclude zero).
+0.018 AUROC at home, but makes the model slightly *better* away: utility +0.014 (paired 95% CI
++0.003 to +0.025, excludes zero) and AUROC +0.005 (+0.000 to +0.012; the lower bound touches zero,
+so treat the AUROC gain as borderline).
 
 In this dataset a lab value exists only because a clinician ordered it. The ordering pattern is a
 recording of clinician suspicion. The model learns it, it helps at home, and it does not travel.

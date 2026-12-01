@@ -85,7 +85,7 @@ Figure 2 compares lab ordering in septic patients with non-septic patients at th
 
 **SHAP.** We compute TreeSHAP values [16, 17] for the full model and sum mean |SHAP| by feature family: physiology values, measurement pattern, time/administrative, demographics.
 
-**Workflow stress test.** We simulate a standing order: every lab the patient already has is re-drawn once a day (ICU hours 6, 30, 54, …) and the new draw *repeats the last known value*. This adds 43% more lab values but no new physiological information. Features are recomputed and models are scored with frozen thresholds. A model that reads physiology should not move. A model that reads the measurement pattern should.
+**Workflow stress test.** We simulate a standing order: every lab the patient already has is re-drawn once a day (ICU hours 6, 30, 54, …) and the new draw *repeats the last known value*. Across the held-out patients this adds 43% more lab values (34% at A, 45% at B) but no new physiological information. Features are recomputed and models are scored with frozen thresholds. A model that reads physiology should not move. A model that reads the measurement pattern should.
 
 ## 5 Results
 
@@ -140,7 +140,7 @@ LightGBM outperforms the GRU at both hospitals, and the gap widens externally (T
 
 </div>
 
-At the development hospital, the pattern-only model (c), which never sees a lab or vital-sign value, is statistically indistinguishable from the physiology-only model (b′) (Tables 3–4, Figure 1). It achieves 84% of the full model's AUROC above chance and 77% of its utility. At hospital B, (c) loses the most AUROC of any variant (−0.071) and falls clearly below physiology only (−0.039, CI excludes zero), although the utility gap between them at B is not significant. Removing the pattern features from the full model (b) costs AUROC and utility at home, but at B it is slightly *better* than the full model. The utility CI excludes zero. The AUROC CI's lower bound is zero to three decimals (P(Δ > 0) = 0.976).
+At the development hospital, the pattern-only model (c), which never sees a lab or vital-sign value, is statistically indistinguishable from the physiology-only model (b′) (Tables 3–4, Figure 1). It achieves 84% of the full model's AUROC above chance and 77% of its utility. At hospital B, (c) loses the most AUROC of any variant (−0.071) and falls clearly below physiology only (−0.039, CI excludes zero), although the utility gap between them at B is not significant. Removing the pattern features from the full model (b) costs AUROC and utility at home, but at B it is slightly *better* than the full model. The utility gain's paired CI excludes zero (+0.014, +0.003 to +0.025). The AUROC gain's lower bound touches zero (+0.005, +0.000 to +0.012; P(Δ > 0) = 0.976), so we treat it as borderline.
 
 
 ### 5.3 What the full model attends to

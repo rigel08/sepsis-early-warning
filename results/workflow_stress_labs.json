@@ -1,0 +1,19 @@
+{
+ "description": "Simulated routine daily lab draws (repeat last value) added to the held-out patients (A test + all of B), relative to their original lab values.",
+ "held_out_patient_hours": 879504,
+ "original_lab_values": 946338,
+ "added_lab_values": 403635,
+ "added_fraction": 0.4265,
+ "by_test_set": {
+  "test_A": {
+   "original_lab_values": 198528,
+   "added_lab_values": 67048,
+   "added_fraction": 0.3377
+  },
+  "external_B": {
+   "original_lab_values": 747810,
+   "added_lab_values": 336587,
+   "added_fraction": 0.4501
+  }
+ }
+}
