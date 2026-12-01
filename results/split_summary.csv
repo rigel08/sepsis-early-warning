@@ -1,0 +1,5 @@
+split,patients,septic,hours,septic_rate
+external_B,20000,1142,761995,0.0571
+test_A,3051,269,117509,0.0882
+train,14235,1253,553887,0.088
+val,3050,268,118819,0.0879
