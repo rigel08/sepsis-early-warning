@@ -96,7 +96,7 @@ axes[0].axhline(1, color="grey", lw=0.8, ls=":")
 axes[0].axvline(0, color="k", lw=0.8); axes[0].axvline(-6, color="grey", lw=0.8, ls="--")
 axes[0].set_xlabel("hours relative to sepsis onset (t_sepsis); dashed = label turns on")
 axes[0].set_ylabel("labs drawn / expected at same ICU hour")
-axes[0].set_title("Septic patients get more labs than ICU-hour-matched peers")
+axes[0].set_title("Lab ordering in septic patients vs matched non-septic peers")
 axes[0].legend(frameon=False)
 for h in ["A", "B"]:
     s_ = pt[(pt.hospital == h) & pt.septic]["onset_hour"]
