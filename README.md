@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/rigel08/sepsis-early-warning/actions/workflows/tests.yml/badge.svg)](https://github.com/rigel08/sepsis-early-warning/actions/workflows/tests.yml)
 
+**[▶ Try it live](https://rigel08.github.io/portfolio-site/demos/sepsis/)**: replay held-out ICU stays hour by hour in your browser, with the risk score, the alarm and the SHAP drivers (saved model outputs, not live inference).
+
 **Does a sepsis early-warning model detect sepsis, or detect that the doctors are already worried?**
 
 A 6-hour-ahead sepsis predictor on 40,336 ICU stays (PhysioNet/CinC Challenge 2019). It is
