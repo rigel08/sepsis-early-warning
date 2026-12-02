@@ -14,6 +14,8 @@ actually reading.
 
 ![Is the model predicting sepsis, or predicting worried doctors?](results/figures/headline_variants.png)
 
+![Demo: replaying a held-out ICU stay hour by hour, with risk score and labs drawn](assets/demo.gif)
+
 ## Headline finding
 
 **A model that never sees a single lab or vital-sign value, only *when* things were measured,
